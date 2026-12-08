@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script nonce="{{cspNonce}}">
+            {
+                const dark = window.matchMedia('(prefers-color-scheme: dark)');
+                const apply = () => document.documentElement.classList.toggle('dark', dark.matches);
+                apply();
+                dark.addEventListener('change', apply);
+            }
+        </script>
+        <link rel="icon" href="/favicon.ico">
+        {{viteReactRefresh}}
+        {{vite "resources/js/app.tsx" (print "resources/js/pages/" .Component ".tsx")}}
+        {{.Head}}
+    </head>
+    <body class="antialiased">
+        {{.Body}}
+    </body>
+</html>
